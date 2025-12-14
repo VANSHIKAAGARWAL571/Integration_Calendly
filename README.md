@@ -1,56 +1,44 @@
-Integration Builder (Spring Boot – Calendly Example)
-Overview
+# Integration Builder (Spring Boot – Calendly Example)
+
+## Overview
 
 This project demonstrates a config-driven, generic integration framework built using Spring Boot.
 It allows fetching user data from external SaaS applications without hardcoding APIs, using database-stored configurations.
 
 As part of this assignment, Calendly is implemented as a proof of concept.
 
-Key Features
+## Key Features
 
-Generic external API caller
+* Generic external API caller
 
-Dynamic API configuration stored in database
+* Dynamic API configuration stored in database
 
-No redeployment needed to add new integrations
+* No redeployment needed to add new integrations
 
-Supports both single-object and list-based API responses
+* Supports both single-object and list-based API responses
 
-Swagger UI for testing
+* Swagger UI for testing
 
-Temporary user storage
+* Temporary user storage
 
-Defensive parsing & logging
+* Defensive parsing & logging
 
-Tech Stack
+## Tech Stack
 
-Java 17
+* Java 17
 
-Spring Boot 3.4.x
+* Spring Boot 3.4.x
 
-Spring Web
+* Spring Web
 
-Spring Data JPA
+* Spring Data JPA
 
-H2 In-Memory Database
+* H2 In-Memory Database
 
-Springdoc OpenAPI (Swagger)
+* Springdoc OpenAPI (Swagger)
 
-Project Structure
-src/main/java/com/assignment/integration
-├── IntegrationApplication.java
-├── controller
-│   └── IntegrationController.java
-├── service
-│   └── GenericApiService.java
-├── entity
-│   ├── ApiConfig.java
-│   └── TempUser.java
-├── repository
-│   ├── ApiConfigRepository.java
-│   └── TempUserRepository.java
 
-How the Application Works (High Level)
+## How the Application Works (High Level)
 
 API configuration (URL, method, auth token) is stored in the database
 
@@ -71,7 +59,7 @@ Java 17 installed
 
 Maven Wrapper included (no Maven install required)
 
-Start Command
+## Start Command
 .\mvnw spring-boot:run
 
 
@@ -79,13 +67,14 @@ Application starts on:
 
 http://localhost:8081
 
-Swagger UI
+## Swagger UI
 
 Swagger is used to test all APIs.
 
 http://localhost:8081/swagger-ui/index.html
 
-Step-by-Step Usage (Calendly Integration)
+## Step-by-Step Usage (Calendly Integration)
+
 Step 1: Get Calendly API Token
 
 Login to Calendly
@@ -96,9 +85,9 @@ Generate a Personal Access Token
 
 Step 2: Save Integration Configuration
 
-Endpoint
+### Endpoint
 
-POST /integrations/config
+* POST /integrations/config
 
 
 Request Body
@@ -119,9 +108,9 @@ An id is returned
 
 Step 3: Run the Integration
 
-Endpoint
+### Endpoint
 
-POST /integrations/run/{id}
+* POST /integrations/run/{id}
 
 
 Example:
@@ -141,9 +130,9 @@ User data is stored in TEMP_USERS
 
 Step 4: Verify Stored Users (API)
 
-Endpoint
+### Endpoint
 
-GET /integrations/users
+* GET /integrations/users
 
 
 Returns:
@@ -178,7 +167,7 @@ Response structure:
 
 The service layer handles this structure defensively.
 
-Why This Design
+## Why This Design
 
 Keeps controller thin and generic
 
@@ -210,9 +199,9 @@ Move from H2 to PostgreSQL/MySQL
 
 *******************
 
-AI-Generated Integration Builder (Design & Thinking)
+# AI-Generated Integration Builder (Design & Thinking)
 
-Problem Statement
+## Problem Statement
 
 Integrating with SaaS applications today requires custom engineering for each app due to differences in:
 
@@ -246,11 +235,11 @@ Handles API calls, storage, and logging
 
 Implemented via the Spring Boot application in this repository
 
-UI / Figma Design (Conceptual)
+## UI / Figma Design (Conceptual)
 
 No Figma file was created; below is the conceptual flow.
 
-Screen 1: Integration Setup
+### Screen 1: Integration Setup
 
 Input: API documentation URL
 
@@ -264,7 +253,7 @@ OAuth2
 
 Button: Generate Integration
 
-Screen 2: Generated Integration Preview
+### Screen 2: Generated Integration Preview
 
 Tabbed interface:
 
@@ -288,7 +277,7 @@ Editable fields
 
 Validation warnings
 
-Screen 3: Sandbox Test
+### Screen 3: Sandbox Test
 
 Execute integration in sandbox mode
 
@@ -312,7 +301,7 @@ Safeguards & Safety Controls
 
 Since customers effectively act as developers, strong safeguards are required.
 
-Mandatory Safeguards
+### Mandatory Safeguards
 
 Sandbox-first execution (production disabled by default)
 
@@ -330,14 +319,15 @@ Manual approval before production deployment
 
 Rollback to previous integration version
 
-AI Prototype – Model & Approach
-Model Choice
+## AI Prototype – Model & Approach
+
+### Model Choice
 
 GPT-4 / GPT-4o / Claude / Gemini 3 Pro
 
 Large Language Model with strong code-generation capability
 
-Why LLMs
+### Why LLMs
 
 API documentation is often unstructured
 
@@ -359,7 +349,7 @@ Documentation is parsed and normalized
 
 API structure converted into an OpenAPI-like schema
 
-LLM generates:
+### LLM generates:
 
 API client
 
@@ -377,7 +367,7 @@ User reviews & edits
 
 Integration is executed via backend runtime
 
-How This Connects to the Java Assignment
+## How This Connects to the Java Assignment
 
 The Spring Boot application in this repository represents the execution layer.
 
@@ -393,7 +383,7 @@ Safe AI-assisted generation
 
 Stable, production-ready execution
 
-Why This Design Works Well
+### Why This Design Works Well
 
 Reduces integration development time
 
@@ -403,10 +393,10 @@ Allows human review before deployment
 
 Scales across hundreds of SaaS APIs
 
-Summary
+## Summary
 
 Java assignment demonstrates generic integration execution
 
 AI design demonstrates automated integration generation
 
-Together, they form a complete AI-driven integration platform
+Together, they form a complete AI-driven integration platform.
