@@ -207,3 +207,206 @@ Add OAuth2 authentication
 Encrypt tokens in DB
 
 Move from H2 to PostgreSQL/MySQL
+
+*******************
+
+AI-Generated Integration Builder (Design & Thinking)
+
+Problem Statement
+
+Integrating with SaaS applications today requires custom engineering for each app due to differences in:
+
+API structures
+
+Authentication mechanisms
+
+Pagination
+
+Error handling
+
+Rate limits
+
+The goal is to use AI to automatically generate integration code by analyzing API documentation, reducing engineering effort and onboarding time.
+
+High-Level Architecture
+
+AI System (Design Time)
+
+Reads API documentation (URL or uploaded file)
+
+Generates integration logic
+
+Produces validated, editable code/configuration
+
+Execution System (Runtime)
+
+Executes generated integrations
+
+Handles API calls, storage, and logging
+
+Implemented via the Spring Boot application in this repository
+
+UI / Figma Design (Conceptual)
+
+No Figma file was created; below is the conceptual flow.
+
+Screen 1: Integration Setup
+
+Input: API documentation URL
+
+Select authentication type:
+
+API Key
+
+Bearer Token
+
+OAuth2
+
+Button: Generate Integration
+
+Screen 2: Generated Integration Preview
+
+Tabbed interface:
+
+API Client
+
+Authentication Setup
+
+User Fetch Logic
+
+Pagination Handling
+
+Error Handling
+
+Logging
+
+Each tab contains:
+
+Generated code
+
+Editable fields
+
+Validation warnings
+
+Screen 3: Sandbox Test
+
+Execute integration in sandbox mode
+
+Show sample API responses
+
+Highlight parsing errors
+
+Show rate-limit warnings
+
+Screen 4: Production Deployment
+
+Toggle: Sandbox → Production
+
+Confirmation modal
+
+Rollback option
+
+Monitoring & logs enabled by default
+
+Safeguards & Safety Controls
+
+Since customers effectively act as developers, strong safeguards are required.
+
+Mandatory Safeguards
+
+Sandbox-first execution (production disabled by default)
+
+Read-only permissions by default
+
+Rate-limit detection and enforcement
+
+API response schema validation
+
+Auto-generated integration tests
+
+Secrets stored securely (Vault / encrypted storage)
+
+Manual approval before production deployment
+
+Rollback to previous integration version
+
+AI Prototype – Model & Approach
+Model Choice
+
+GPT-4 / GPT-4o / Claude / Gemini 3 Pro
+
+Large Language Model with strong code-generation capability
+
+Why LLMs
+
+API documentation is often unstructured
+
+LLMs can:
+
+Understand prose + examples
+
+Infer authentication patterns
+
+Detect pagination & error formats
+
+Generate idiomatic client code
+
+How the AI System Works (Step-by-Step)
+
+User provides API documentation link
+
+Documentation is parsed and normalized
+
+API structure converted into an OpenAPI-like schema
+
+LLM generates:
+
+API client
+
+Auth logic
+
+Pagination handling
+
+Error handling
+
+Logging
+
+Generated code is validated with tests
+
+User reviews & edits
+
+Integration is executed via backend runtime
+
+How This Connects to the Java Assignment
+
+The Spring Boot application in this repository represents the execution layer.
+
+AI generates configurations and mappings
+
+Backend dynamically executes integrations
+
+No code changes required for new SaaS apps
+
+This separation enables:
+
+Safe AI-assisted generation
+
+Stable, production-ready execution
+
+Why This Design Works Well
+
+Reduces integration development time
+
+Keeps AI away from production execution
+
+Allows human review before deployment
+
+Scales across hundreds of SaaS APIs
+
+Summary
+
+Java assignment demonstrates generic integration execution
+
+AI design demonstrates automated integration generation
+
+Together, they form a complete AI-driven integration platform
